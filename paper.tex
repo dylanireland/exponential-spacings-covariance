@@ -1,0 +1,329 @@
+% Ranks in the Plackett-Luce model and the covariances of exponential spacings: partial results on a conjecture of Khaledi and Kochar. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ranks in the Plackett-Luce model and the covariances of exponential spacings: partial results on a conjecture of Khaledi and Kochar}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.4in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{conjecture}{Conjecture}
+\newtheorem*{question}{Question}
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\EE}{\mathbb{E}}
+
+\title[Ranks and exponential spacings]{Ranks in the Plackett-Luce model and the covariances of exponential spacings: partial results on a conjecture of Khaledi and Kochar}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{60E15, 62G30, 62F07}
+\keywords{exponential distribution, spacings, order statistics, Plackett-Luce model, unimodality, positive dependence}
+
+\begin{document}
+
+\begin{abstract}
+Machines with independent exponential lifetimes and arbitrary failure rates are started together. Khaledi and Kochar conjectured in 2000 that the gaps between consecutive breakdowns are
+nonnegatively correlated, and proved this for three machines. We prove it for four machines. For every number $n$ of machines we prove it for the pairs of gaps $(2,j)$, $(3,n)$ and $(n-1,n)$. For $n\ge5$ the
+conjecture stays open; for $n=5$ only the pair $(3,4)$ is missing. The proofs rest on the order of the breakdowns, which follows the Plackett-Luce model. The main theorem says that a machine that is at least as likely to
+break down last as last but one has rank probabilities that never fall: every position in the order is at least as likely for it as the position before. We also show that the whole conjecture
+would follow if the rank of every machine had a unimodal distribution. This is true for at most four machines and open for five or more.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Several machines are started at the same time, and each of them runs until it breaks down. We write down the gaps: the time until the first breakdown, the time from the first to the second breakdown, and so on.
+Suppose that the machines do not age. Then the lifetime $X_i$ of machine $i$ is an exponential random variable, $P(X_i>t)=e^{-\lambda_it}$, with a \emph{rate} $\lambda_i>0$, and a machine with a small rate is a good
+machine. We assume that $X_1,\dots,X_n$ are independent, and we write $X_{(1)}<\dots<X_{(n)}$ for the ordered lifetimes. The gaps
+\[
+  D_i=X_{(i)}-X_{(i-1)}\quad(1\le i\le n),\qquad X_{(0)}=0,
+\]
+are called \emph{spacings}. If all rates are equal, then the spacings are independent \cite{Suk}. If the rates are different, then a long gap is a hint that the machines that are still running are good ones, and then the later gaps
+should be long, too.
+
+\begin{conjecture}[Khaledi and Kochar {\cite[pages 466 and 472]{KK}}]
+For all $n$, all rates and all $i\ne j$ the covariance of $D_i$ and $D_j$ is nonnegative.
+\end{conjecture}
+
+Khaledi and Kochar proved this for $n=3$, and they proved stronger properties if all rates except one are equal. Much is known on
+how the distributions of the single spacings compare, see \cite{KKo,WLH,CH,Schubr}, but we did not find a result on the conjecture for $n\ge4$ and arbitrary rates. For example, let the rates be $1,2,2$. If the good machine breaks
+down first (probability $1/5$), then the next two gaps have the means $1/4$ and $1/2$. Otherwise they have the means $1/3$ and $5/6$. So $\Cov(D_2,D_3)=\frac15\cdot\frac45\cdot\frac1{12}\cdot\frac13=\frac1{225}$.
+
+The gaps depend on each other only through the order of the breakdowns. Machine $i$ breaks down first with probability $\lambda_i/(\lambda_1+\dots+\lambda_n)$, and because the machines do not age, the same rule holds for the
+remaining machines after every breakdown. So the order arises if one draws the machines one after another without replacement, always with probabilities proportional to the
+rates. In the theory of rankings this is the \emph{Plackett-Luce model} \cite{Luce,Pla}. The \emph{rank} of a machine is its position in this order. Our main result is about the rank of one machine.
+
+\begin{theorem}\label{thm:last}
+In the Plackett-Luce model with $n\ge2$ machines and arbitrary rates let $\pi_r$ be the probability that a given machine has rank $r$. If $\pi_n\ge\pi_{n-1}$, then
+\[
+  \pi_1\le\pi_2\le\dots\le\pi_n .
+\]
+\end{theorem}
+
+In words: if a machine is at least as likely to come last as to come last but one, then its rank probabilities never fall. We did not find this statement in the literature. For instance, a machine with rate $1$ among two machines with rate $2$ has the rank probabilities $\frac15,\frac4{15},\frac8{15}$. At the other end we can
+only compare the first three ranks.
+
+\begin{theorem}\label{thm:first}
+Let $n\ge3$. If $\pi_2<\pi_1$, then $\pi_3<\pi_2$. If $\pi_2=\pi_1$, then $\pi_3\le\pi_2$.
+\end{theorem}
+
+We call a finite sequence \emph{unimodal} if it never rises after it has fallen (both strictly). In a sequence with at most four terms that is not unimodal, a fall is followed by a rise among the first three or among the last
+three terms, or the sequence falls, stays constant and rises. Theorem~\ref{thm:last} excludes the second and the third case, and Theorem~\ref{thm:first} the first one.
+
+\begin{corollary}\label{cor:four}
+In the Plackett-Luce model with at most four machines the rank of every machine has a unimodal distribution.
+\end{corollary}
+
+This is enough for the conjecture with $n=4$, by the following reduction.
+
+\begin{theorem}\label{thm:reduction}
+Let $n\ge3$. If in every Plackett-Luce model with at most $n$ machines the rank of every machine has a unimodal distribution, then $\Cov(D_i,D_j)\ge0$ for all $i\ne j$ and all rates $\lambda_1,\dots,\lambda_n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:cov}
+For all rates the following holds.
+\begin{enumerate}
+\item[(a)] If $n=4$, then $\Cov(D_i,D_j)\ge0$ for all $i\ne j$.
+\item[(b)] For every $n\ge3$ we have $\Cov(D_2,D_j)\ge0$ for $3\le j\le n$, and $\Cov(D_{n-1},D_n)\ge0$. For every $n\ge4$ we have $\Cov(D_3,D_n)\ge0$.
+\end{enumerate}
+\end{theorem}
+
+Always $\Cov(D_1,D_j)=0$. So for $n=5$ only the pair $D_3,D_4$ is missing. For $n\ge5$ the conjecture stays open. By Theorem~\ref{thm:reduction} a positive answer to the following question would settle it.
+
+\begin{question}
+Does the rank of every machine have a unimodal distribution in the Plackett-Luce model with five or more machines?
+\end{question}
+
+\section{Notation}\label{sec:notation}
+
+We fix a machine and call it the \emph{clock}. Let $g$ be its rate, and let $\mu_1,\dots,\mu_m$ be the rates of the machines in the set $M=\{1,\dots,m\}$ of all others. The clock \emph{rings} when it breaks down. Let $c_s=\pi_{s+1}$ be the probability that this
+happens after exactly $s$ breakdowns in $M$, and let $C_s=c_s/g$. We put $C_s=0$ for $s<0$ and for $s>m$. For $S\subseteq M$ let $\mu(S)$ be the sum of the rates in $S$. For $t>0$ let
+\[
+  y_i=\frac1{e^{\mu_it}-1},\qquad y(S)=\prod_{i\in S}y_i,\qquad \eta_i=\mu_iy_i,\qquad H=\sum_{i\in M}\eta_i,\qquad p=\prod_{i\in M}(1-e^{-\mu_it}).
+\]
+The machines of $M$ that are running at time $t$ form the set $S$ with probability $p\,y(S)$. Let $\varphi_s(t)$ be the probability that exactly $s$ machines of $M$ break down before the time $t$. Then
+\begin{equation}\label{eq:C}
+  C_s=\int_0^\infty e^{-gt}\varphi_s(t)\,dt .
+\end{equation}
+So $C_s$ is the expected length of the period in which the clock has not yet rung and exactly $s$ machines of $M$ have broken down. We write $C_s(M;g)$ if the set and the rate matter. By $e_h$ we denote the elementary symmetric functions,
+with $e_0=1$ and $e_{-1}=0$.
+
+The numbers $y_i$ fall in $t$ and in $\mu_i$. Moreover, for $t<t'$,
+\begin{equation}\label{eq:quotient}
+  \text{the quotient }\ y_i(t')/y_i(t)\ \text{ falls if }\mu_i\text{ rises,}
+\end{equation}
+because its logarithm has the derivative $\frac t{1-e^{-\mu t}}-\frac{t'}{1-e^{-\mu t'}}<0$ with respect to $\mu=\mu_i$.
+
+\section{Proof of Theorem~\ref{thm:last}}\label{sec:last}
+
+Let $m=n-1$. We assume $c_m\ge c_{m-1}$ and have to show that $C_s\ge C_{s-1}$ for $1\le s\le m$. Let $k=m-s+1$.
+
+\emph{Step 1. Two formulas.} The period in the meaning of $C_s$ begins when a machine $i$ of a set $S$ of $k$ running machines breaks down, and then it lasts $1/(g+\mu(S\setminus\{i\}))$ on average. We write $A=S\setminus\{i\}$. In the following,
+$\sum_{(A,i)}$ is the sum over all pairs of a set $A\subseteq M$ with $k-1$ elements and an $i\in M\setminus A$. Let
+\[
+  N_k=\sum_{(A,i)}\frac{y(A)\,\eta_i}{g+\mu(A)}=\int_0^\infty e^{-g\tau}n_k(t,\tau)\,d\tau,\qquad n_k(t,\tau)=\sum_{(A,i)}y(A)\,\eta_i\,e^{-\mu(A)\tau},\qquad E_k=\sum_{|S|=k}y(S).
+\]
+Then
+\begin{equation}\label{eq:two}
+  C_s=\int_0^\infty e^{-gt}p\,N_k\,dt,\qquad C_{s-1}=\int_0^\infty e^{-gt}p\,E_k\,dt .
+\end{equation}
+For $s=m$ we have $k=1$ and $n_1=H$.
+
+\emph{Step 2. A mixture of clocks.} Let $\ell(\tau)=\sum_{j\in M}\frac{\eta_j}He^{-\mu_j\tau}$. We claim that
+\begin{equation}\label{eq:mixture}
+  \int_0^\infty\ell(\tau)\,n_k(t,\tau)\,d\tau\ge E_k,\qquad\text{with equality for }k=1.
+\end{equation}
+Since $\sum_{j\in S}\mu_j=\mu(S)$, we have $E_k=\sum_{(A,j)}y(A)\eta_j/(\mu_j+\mu(A))$. Hence
+\[
+  H\int_0^\infty\ell\,n_k\,d\tau-H\,E_k=\sum_{|A|=k-1}y(A)\Bigl(\,\sum_{i\notin A,\,j\in M}-\sum_{j\notin A,\,i\in M}\Bigr)\frac{\eta_i\eta_j}{\mu_j+\mu(A)} .
+\]
+The pairs with $i,j\notin A$ cancel. We exchange the names $i$ and $j$ in the second sum, and what is left is
+\[
+  \sum_{|A|=k-1}y(A)\sum_{i\notin A,\,j\in A}\eta_i\eta_j\Bigl(\frac1{\mu_j+\mu(A)}-\frac1{\mu_i+\mu(A)}\Bigr).
+\]
+For $k=1$ this is $0$. For $k\ge2$ let $B=A\setminus\{j\}$ and $u=\mu(B)$. The two terms that belong to the same set $B$ and to the same two machines $i,j$ outside of $B$ have the sum
+\[
+  y(B)\,\eta_i\eta_j\Bigl\{y_j\Bigl(\frac1{2\mu_j+u}-\frac1{\mu_i+\mu_j+u}\Bigr)+y_i\Bigl(\frac1{2\mu_i+u}-\frac1{\mu_i+\mu_j+u}\Bigr)\Bigr\} .
+\]
+Let $\mu_i\le\mu_j$. Then the second difference is nonnegative and $y_i\ge y_j$. So the expression in braces is at least $y_j$ times
+$\frac1{2\mu_j+u}+\frac1{2\mu_i+u}-\frac2{\mu_i+\mu_j+u}$, and this is nonnegative because $1/x$ is convex.
+
+\emph{Step 3. A common integral.} Let $J_k=n_k/H$. We have $H(e^{-g\tau}-\ell(\tau))=\sum_i\eta_i(e^{-g\tau}-e^{-\mu_i\tau})$. So \eqref{eq:two} and \eqref{eq:mixture} give
+\begin{equation}\label{eq:common}
+  C_s-C_{s-1}\ge\int_0^\infty\!\!\int_0^\infty J_k(t,\tau)\,w(t,\tau)\,d\tau\,dt,\qquad w=e^{-gt}p\sum_{i\in M}\eta_i\,(e^{-g\tau}-e^{-\mu_i\tau}),
+\end{equation}
+with equality for $s=m$, where $J_1=1$. Near $t=0$ we have $p\,\eta_i=O(t^{m-1})$ and $J_k=O(t^{1-k})$, so all integrals are finite.
+
+\emph{Step 4. The factor $J_k$ rises neither in $t$ nor in $\tau$.} We have $J_k=\sum_i\eta_iF_i/\sum_i\eta_i$, where $F_i$ is the elementary symmetric function $e_{k-1}$ of the numbers $w_a=y_ae^{-\mu_a\tau}$ with $a\in M\setminus\{i\}$. All $w_a$ fall in $t$ and in $\tau$, and so
+do all $F_i$. This proves the statement for $\tau$. If $\mu_i\le\mu_j$, then $w_i\ge w_j$, and $F_j-F_i=(w_i-w_j)\,e_{k-2}(w_a:a\ne i,j)\ge0$. So $F_i$ does not fall if $\mu_i$ rises, but by \eqref{eq:quotient} the weights $\eta_i$ move to the machines with small rates
+when $t$ grows. Hence $J_k$ does not rise in $t$.
+
+\emph{Step 5. Comparison of products.} We write $w=P-Q$ with
+\[
+  P=\sum_{\mu_l>g}P_l,\quad P_l=\bigl[e^{-gt}p\,\eta_l\bigr]\bigl[e^{-g\tau}-e^{-\mu_l\tau}\bigr],\qquad Q=\sum_{\mu_i<g}Q_i,\quad Q_i=\bigl[e^{-gt}p\,\eta_i\bigr]\bigl[e^{-\mu_i\tau}-e^{-g\tau}\bigr].
+\]
+Every $P_l$ and every $Q_i$ is a nonnegative function of $t$ times a nonnegative function of $\tau$. After division by its integral it is the joint density of two independent random variables $t$ and $\tau$. We compare $P_l$ with $Q_i$. The quotient of the first factors falls
+in $t$ by \eqref{eq:quotient}. The quotient of the second factors is
+\[
+  \frac{1-e^{-a\tau}}{e^{b\tau}-1},\qquad a=\mu_l-g>0,\quad b=g-\mu_i>0,
+\]
+and it falls in $\tau$, because $\frac a{e^{a\tau}-1}<\frac1\tau<\frac b{1-e^{-b\tau}}$. So both $t$ and $\tau$ are stochastically smaller under $P_l$ than under $Q_i$. By Step 4 the mean of $J_k$ under $P_l$ is at least as large as the mean of
+$J_k$ under $Q_i$. This holds for all $l$ and $i$, and therefore also for the averages:
+\[
+  \iint J_kP\Big/\iint P\ \ge\ \iint J_kQ\Big/\iint Q .
+\]
+By \eqref{eq:common} with $s=m$ the assumption $c_m\ge c_{m-1}$ means that $\iint P\ge\iint Q$. Hence $\iint J_kw\ge0$, and $C_s\ge C_{s-1}$. (If $P=0$, then $Q=0$. If $Q=0$, there is nothing to prove.)\qed
+
+\section{Proof of Theorem~\ref{thm:first}}\label{sec:first}
+
+Let $R=g+\mu(M)$, $\theta_j=\mu_j/(R-\mu_j)$ and $p_r=\sum_{j\in M}\theta_j^r$. We follow the first breakdowns and get $c_0=g/R$,
+\[
+  \frac{c_1}{c_0}=\sum_j\frac{\mu_j}{R-\mu_j}=p_1,\qquad\frac{c_2}{c_0}=\sum_{i\ne j}\frac{\mu_i\mu_j}{(R-\mu_i)(R-\mu_i-\mu_j)}=\sum_{i\ne j}\frac{\theta_i\theta_j(1+\theta_i)}{1-\theta_i\theta_j},
+\]
+because $\mu_i=R\,\theta_i/(1+\theta_i)$ and $R-\mu_i-\mu_j=R\,(1-\theta_i\theta_j)/((1+\theta_i)(1+\theta_j))>0$. Let $p_1\le1$. As $m\ge2$, all $\theta_j$ are smaller than $1$, and the geometric series gives
+\[
+  \frac{c_2}{c_0}=\sum_{r\ge1}\bigl(p_r^2-p_{2r}+p_rp_{r+1}-p_{2r+1}\bigr).
+\]
+The function $r\mapsto\log p_r$ is convex. So $p_ap_b\le p_1p_{a+b-1}$ for $a,b\ge1$, and hence
+\[
+  \frac{c_2}{c_0}\le p_1\sum_{r\ge1}p_r-\sum_{r\ge2}p_r=p_1^2-(1-p_1)\sum_{r\ge2}p_r\le p_1^2\le p_1=\frac{c_1}{c_0} .
+\]
+The last inequality is strict if $p_1<1$.\qed
+
+\section{From ranks to covariances}\label{sec:reduction}
+
+Let $S$ be a set of $N\ge2$ machines with rates $\lambda_l$, and let $\lambda(S)$ be the sum of the rates. Let $\pi_r(l)$ be the probability that $l\in S$ has rank $r$ in $S$, and let $d_r(S)$ be the mean of the $r$-th spacing of $S$. For $1\le r,q\le N-1$ we put
+\[
+  \delta_r(l)=\frac{\pi_r(l)-\pi_{r+1}(l)}{\lambda_l},\qquad K_{rq}(S)=\sum_{l\in S}\lambda_l\,\delta_r(l)\,\delta_q(l).
+\]
+
+\begin{lemma}\label{lem:formula}
+We have $d_r(S\setminus\{l\})-d_{r+1}(S)=\delta_r(l)$. If $S_h$ is the set of machines that are running after $h$ breakdowns, then for $2\le i<j\le n$
+\[
+  \Cov(D_i,D_j)=\sum_{h=0}^{i-2}\EE\Bigl[\frac{K_{i-1-h,\,j-1-h}(S_h)}{\lambda(S_h)}\Bigr],\qquad\text{and}\quad\Cov(D_1,D_j)=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\varphi_s$ belong to the set $S\setminus\{l\}$, and let $x=e^{-\lambda_lt}$. Then $d_r(S\setminus\{l\})=\int\varphi_{r-1}dt$ and $d_{r+1}(S)=\int(x\varphi_r+(1-x)\varphi_{r-1})dt$. The difference is $\int x(\varphi_{r-1}-\varphi_r)dt$, and this is
+$\delta_r(l)$, because $\pi_{s+1}(l)=\lambda_l\int x\varphi_sdt$. The first breakdown time is independent of the order of the breakdowns and of the later spacings. This gives $\Cov(D_1,D_j)=0$. For $i\ge2$ we condition on the machine $l$ that breaks down first, which has the
+probability $\lambda_l/\lambda(S_0)$. After that, $D_2,\dots,D_n$ are the spacings of $S_0\setminus\{l\}$. So the conditional mean of $D_i$ differs from the mean by $\delta_{i-1}(l)$, and the covariance of the two conditional means is the term with $h=0$. The
+conditional covariance of $D_i$ and $D_j$ is the covariance of the spacings with the numbers $i-1$ and $j-1$ of $S_0\setminus\{l\}$, and we repeat the argument.
+\end{proof}
+
+\begin{lemma}\label{lem:order}
+Let $a,b\in S$ with $\lambda_a<\lambda_b$, let $O=S\setminus\{a,b\}$, and let $1\le r\le N-1$. If $r\ge2$, assume that for the set $O$ and a clock with rate $\lambda_a+\lambda_b$ the inequality $C_{r-1}<C_{r-2}$ implies $C_r\le C_{r-1}$. If $\delta_r(b)\le0$, then
+$\delta_r(a)\le\delta_r(b)$.
+\end{lemma}
+
+\begin{proof}
+Let $\varphi_s$ belong to $O$, and let $f=\varphi_{r-1}-\varphi_{r-2}$, $F(z)=\int e^{-zt}f(t)\,dt=C_{r-1}(O;z)-C_{r-2}(O;z)$ and $G(z)=C_r(O;z)-C_{r-1}(O;z)$. In $O\cup\{a\}$ the probability of exactly $s$ breakdowns before $t$ is
+$e^{-\lambda_at}\varphi_s+(1-e^{-\lambda_at})\varphi_{s-1}$. By \eqref{eq:C} with the clock $b$, and then with $a$ and $b$ exchanged,
+\begin{equation}\label{eq:FG}
+\begin{aligned}
+  -\delta_r(b)&=F(\lambda_b)-F(\lambda_a+\lambda_b)+G(\lambda_a+\lambda_b),\\
+  -\delta_r(a)&=F(\lambda_a)-F(\lambda_a+\lambda_b)+G(\lambda_a+\lambda_b).
+\end{aligned}
+\end{equation}
+So we have to show that $F(\lambda_a)\ge F(\lambda_b)$. For $r=1$ this is clear, because $f=\varphi_0\ge0$. Let $r\ge2$. In the notation of Section~\ref{sec:notation} for the set $O$ we have $\varphi_{r-1}/\varphi_{r-2}=e_{h-1}(y)/e_h(y)$ with $h=N-r$. By Newton's
+inequalities $e_h/e_{h-1}$ rises in every $y_i$, and every $y_i$ falls in $t$ from $\infty$ to $0$. Hence $\varphi_{r-1}/\varphi_{r-2}$ rises from $0$ to $\infty$, and $f$ is first negative and then positive.
+Now $F'(z)=-\int te^{-zt}f(t)\,dt$. If $\int te^{-zt}f\,dt\ge0$ for some $z$, then this integral is positive for all smaller $z$, because a smaller $z$ gives more weight to the late times where $f>0$. So there is a $z^*\in[0,\infty]$ such that $F$ falls for $z<z^*$ and rises for $z>z^*$.
+Since $F(z)\to0$ for $z\to\infty$, we have $F<0$ on $(z^*,\infty)$.
+
+Suppose that $F(\lambda_a)<F(\lambda_b)$. Then $z^*<\lambda_b$, and so $F(\lambda_b)<F(\lambda_a+\lambda_b)<0$. By our assumption $G(\lambda_a+\lambda_b)\le0$. Now \eqref{eq:FG} gives $-\delta_r(b)<0$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:positive}
+Let $1\le r<q\le N-1$. Assume that the assumption of Lemma~\ref{lem:order} holds for $r$ and for $q$ and all $a,b\in S$ with $\lambda_a<\lambda_b$, and that $\delta_q(l)<0$ implies $\delta_r(l)\le0$ for all $l\in S$. Then $K_{rq}(S)\ge0$.
+\end{lemma}
+
+\begin{proof}
+We have $\sum_l\lambda_l\delta_q(l)=\sum_l\pi_q(l)-\sum_l\pi_{q+1}(l)=0$. If no $\delta_q(l)$ is negative, then all are $0$, and $K_{rq}(S)=0$. Otherwise let $\delta$ be the maximum of $\delta_r(l)$ over all $l$ with $\delta_q(l)<0$. Then $\delta\le0$ and
+\[
+  K_{rq}(S)=\sum_{l\in S}\lambda_l\,\delta_q(l)\,(\delta_r(l)-\delta).
+\]
+Every term is nonnegative. This is clear if $\delta_q(l)<0$. So let $\delta_q(k)\ge0$, and let the maximum $\delta$ be attained at $l$. We have to show $\delta_r(k)\ge\delta$, and we may assume $\delta_r(k)<0$. If $\lambda_k=\lambda_l$, then $\delta_q(k)=\delta_q(l)<0$. If
+$\lambda_k<\lambda_l$, then $\delta_q(k)\le\delta_q(l)<0$ by Lemma~\ref{lem:order}. Both are impossible. So $\lambda_l<\lambda_k$, and Lemma~\ref{lem:order} gives $\delta=\delta_r(l)\le\delta_r(k)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:reduction}]
+If all ranks are unimodal, then a rise from $\pi_q(l)$ to $\pi_{q+1}(l)$ excludes an earlier fall, and the assumptions of Lemma~\ref{lem:positive} hold for all sets $S$ with at most $n$ machines. So all terms in Lemma~\ref{lem:formula} are nonnegative.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cov}]
+Part (a) follows from Corollary~\ref{cor:four} and Theorem~\ref{thm:reduction}.
+
+(b) \emph{The pairs $2,j$.} In Lemma~\ref{lem:formula} there is only the term with $h=0$, and $\delta_1(l)=\frac1{\lambda(S)-\lambda_l}-d_2(S)$ rises with $\lambda_l$. Moreover $K_{1q}(S)=\sum_l(\pi_q(l)-\pi_{q+1}(l))\,\delta_1(l)$. This is nonnegative if the rate of the machine with rank $q$ is
+stochastically at least as large as the rate of the machine with rank $q+1$. To see this, fix the first $q-1$ machines and the set $\{a,b\}$ of the next two, and let $R$ be the sum of the rates before these two breakdowns. The order $a,b$ has the probability $\frac{\lambda_a}R\cdot\frac{\lambda_b}{R-\lambda_a}$ and the
+order $b,a$ the probability $\frac{\lambda_b}R\cdot\frac{\lambda_a}{R-\lambda_b}$. So the machine with the larger rate is more often the first of the two.
+
+\emph{The pairs $i,n$ with $i\in\{3,n-1\}$.} Now $q=N-1$ in all terms of Lemma~\ref{lem:formula}, where $N$ is the number of machines in $S=S_h$. We check the assumptions of Lemma~\ref{lem:positive}. If $\delta_{N-1}(l)<0$, that is $\pi_N(l)>\pi_{N-1}(l)$, then
+$\delta_r(l)\le0$ for all $r$ by Theorem~\ref{thm:last}. The set $O$ has $N-2$ elements. For the index $q=N-1$ we have $C_q(O;z)=0$, and the assumption of Lemma~\ref{lem:order} holds. For $i=3$ the index $r$ is $2$ or $1$, and for $r=2$ the assumption of
+Lemma~\ref{lem:order} is Theorem~\ref{thm:first} for the clock and the $n-2\ge2$ machines in $O$. For $i=n-1$ we have $r=N-2$, and the assumption says that $C_{N-3}<C_{N-4}$ implies $C_{N-2}\le C_{N-3}$ for the $N-2$ machines in $O$. This follows from Theorem~\ref{thm:last}.
+\end{proof}
+
+\section{What is open}\label{sec:open}
+
+The conjecture is open for $n\ge5$. By Theorem~\ref{thm:cov} the only missing pair for $n=5$ is $D_3,D_4$. For this pair it would be enough to exclude that one of five machines has $\pi_3<\pi_2$ and $\pi_4>\pi_3$. By Theorem~\ref{thm:last} such a machine would have $\pi_5<\pi_4$, so its rank would have two peaks.
+We searched for two peaks by hill climbing with up to seven machines and found none. We do not know whether the conjecture for the covariances implies that the ranks are unimodal.
+
+The usual tool, log-concavity, is not available: the ranks $\frac15,\frac4{15},\frac8{15}$ from the introduction are not log-concave. There is also no room for error, because all rank probabilities are equal if all rates are equal.
+
+If the rates $\lambda_1,\dots,\lambda_n$ have only two different values, then the reduction works for every $n$. The exchange argument in the proof of Theorem~\ref{thm:cov} shows that the rank probabilities of a machine do not fall if no other machine has a smaller rate, and do not rise if no other machine has
+a larger rate. The clock in Lemma~\ref{lem:order} has the rate $\lambda_a+\lambda_b$ and belongs to the second case. For such rates more is known, see \cite{KK,CH}.
+
+\section{Programs}
+
+Two programs in Python accompany this note. They need no packages, share no code, run in less than a minute and calculate with exact fractions. The program \file{verify.py} knows only the definitions. It lists all orders of the breakdowns and checks Theorems~\ref{thm:last}, \ref{thm:first} and \ref{thm:cov} and
+Corollary~\ref{cor:four} for many rates with up to six machines, also for machines for which $\pi_n$ is only slightly larger than $\pi_{n-1}$. The program \file{second\_check.py} works with sets of running machines and tests the formulas and inequalities in the proofs. The proofs do not depend on them.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{CH}
+H. Chen and T. Hu, Multivariate likelihood ratio orderings between spacings of heterogeneous exponential random variables, \emph{Metrika} \textbf{68} (2008), 17-29.
+\href{https://doi.org/10.1007/s00184-007-0140-9}{doi:10.1007/s00184-007-0140-9}.
+
+\bibitem{KK}
+B.-E. Khaledi and S. Kochar, Dependence among spacings, \emph{Probab. Engrg. Inform. Sci.} \textbf{14} (2000), 461-472.
+\href{https://doi.org/10.1017/S0269964800144055}{doi:10.1017/S0269964800144055}.
+
+\bibitem{KKo}
+S. C. Kochar and R. Korwar, Stochastic orders for spacings of heterogeneous exponential random variables, \emph{J. Multivariate Anal.} \textbf{57} (1996), 69-83.
+\href{https://doi.org/10.1006/jmva.1996.0022}{doi:10.1006/jmva.1996.0022}.
+
+\bibitem{Luce}
+R. D. Luce, \emph{Individual Choice Behavior: A Theoretical Analysis}, Wiley, New York, 1959.
+
+\bibitem{Pla}
+R. L. Plackett, The analysis of permutations, \emph{Appl. Statist.} \textbf{24} (1975), 193-202.
+\href{https://doi.org/10.2307/2346567}{doi:10.2307/2346567}.
+
+\bibitem{Schubr}
+S. Schubr, Ordering the spacings of heterogeneous exponential variables: the conjectures of Kochar-Korwar and Wen-Lu-Hu, preprint, 23 December 2026,
+\href{https://doi.org/10.5281/zenodo.25583493}{doi:10.5281/zenodo.25583493}.
+
+\bibitem{Suk}
+P. V. Sukhatme, Tests of significance for samples of the $\chi^2$-population with two degrees of freedom, \emph{Ann. Eugenics} \textbf{8} (1937), 52-56.
+\href{https://doi.org/10.1111/j.1469-1809.1937.tb02159.x}{doi:10.1111/j.1469-1809.1937.tb02159.x}.
+
+\bibitem{WLH}
+S. Wen, Q. Lu, and T. Hu, Likelihood ratio orderings of spacings of heterogeneous exponential random variables, \emph{J. Multivariate Anal.} \textbf{98} (2007), 743-756.
+\href{https://doi.org/10.1016/j.jmva.2006.08.011}{doi:10.1016/j.jmva.2006.08.011}.
+
+\end{thebibliography}
+
+\end{document}
