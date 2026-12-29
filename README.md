@@ -57,7 +57,7 @@ They need Python 3.8 or later and no other packages, and each one takes a few se
 Both programs calculate with exact fractions. The first program knows only the definitions. It lists all orders of the breakdowns
 for up to six machines and checks the results for 499 choices of the rates, and also for machines for which the last two
 positions are almost equally likely. The second program shares no code with the first one. It tests the formulas and
-inequalities in the proofs. Both programs run on GitHub after every change. That the results hold for all rates rests on the
+inequalities in the proofs. That the results hold for all rates rests on the
 proofs.
 
 How the work was made is stated in the Acknowledgments of the note.
