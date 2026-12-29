@@ -7,6 +7,7 @@ authors:
     given-names: Dylan
 version: 1.0.0
 date-released: 2026-12-24
+url: "https://hexagonmath.org/2612.10711"
 license: MIT
 abstract: >-
   Machines with independent exponential lifetimes and arbitrary failure rates are started together. Khaledi and Kochar

@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10711](https://hexagonmath.org/2612.10711).
 
 Several machines are started at the same time, and each of them runs until it breaks down. The machines do not age: a machine
 that still runs is as good as new. Some machines are better than others. We write down the gaps: the time until the first
