@@ -13,7 +13,7 @@ abstract: >-
   Machines with independent exponential lifetimes and arbitrary failure rates are started together. Khaledi and Kochar
   conjectured in 2000 that the gaps between consecutive breakdowns are nonnegatively correlated, and proved this for three
   machines. This repository has a note that proves it for four machines, and for the pairs of gaps (2,j), (3,n) and (n-1,n)
-  for every number n of machines. The conjecture stays open for five or more machines. The main theorem says that a machine
+  for every number n of machines. Y. Huang later proved the conjecture for every n. The main theorem says that a machine
   that is at least as likely to break down last as last but one has rank probabilities that never fall. Two programs check
   the theorems and the formulas in the proofs for many rates. Not peer reviewed. The programs are under the MIT License.
   The note and the text are under the Creative Commons Attribution 4.0 International License (CC BY 4.0).

@@ -1,6 +1,6 @@
 # Ranks in the Plackett-Luce model and exponential spacings
 
-By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
+By Dylan Ireland, December 2026, revised January 2027. Not peer reviewed. Corrections are welcome: please open an issue.
 
 The paper is on Hexagon: [hexagon:2612.10711](https://hexagonmath.org/2612.10711).
 
@@ -11,7 +11,12 @@ breakdown, the time from the first to the second breakdown, and so on.
 If a gap is long, then the machines that are still running are probably good ones, and one expects that the later gaps are
 long, too. In 2000 B.-E. Khaledi and S. Kochar conjectured [1] that any two gaps have a covariance that is not negative, for
 all numbers of machines and all failure rates. They proved it for three machines. The note in this repository,
-[paper.tex](paper.tex), proves it for four machines. For five or more machines the conjecture is still open.
+[paper.tex](paper.tex), proves it for four machines, and for some pairs of gaps for every number of machines.
+
+Update, January 1, 2027: the conjecture is now proved for every number of machines. Y. Huang published a proof [3] on December 31,
+2026, a few days after this repository. It uses another method, and it contains result 4 below. A second work of Huang [4] gives a
+proof of the statement that was left open in result 3, and it contains the results 1, 2 and 3. For failure rates with only two
+different values, T. Hu, F. Wang and Z. Zhu had proved a stronger property of the gaps in 2006 [5].
 
 ## A small example
 
@@ -32,10 +37,11 @@ The good machine is the first, second or third one with the probabilities 1/5 = 
    machine is at least as likely to be the last one as to be the last but one, then every position is at least as likely for it
    as the position before.
 2. If a machine is less likely to be the second one than to be the first one, then it is still less likely to be the third one.
-3. So for at most four machines the probabilities of the positions of a machine never rise after they have fallen. If this were
-   known for every number of machines, then the whole conjecture would follow. It is open for five or more machines.
+3. So for at most four machines the probabilities of the positions of a machine never rise after they have fallen. If this is
+   known for every number of machines, then the whole conjecture follows. This note does not prove it for five or more machines;
+   see [4] for a later proof.
 4. The conjecture is true for four machines. For n machines it is true for the gaps 2 and j, for the gaps 3 and n, and for the
-   gaps n-1 and n. For five machines only the gaps 3 and 4 are missing.
+   gaps n-1 and n. For five machines only the gaps 3 and 4 are missing here; see [3] for all pairs.
 
 The order of the breakdowns is a well-known model for rankings, the Plackett-Luce model: one draws the items one after another
 without replacement, always with probabilities proportional to their weights.
@@ -67,6 +73,14 @@ How the work was made is stated in the Acknowledgments of the note.
 1. B.-E. Khaledi and S. Kochar, [Dependence among spacings](https://doi.org/10.1017/S0269964800144055), Probability in the
    Engineering and Informational Sciences 14 (2000), 461-472. Pages 466 and 472.
 2. R. L. Plackett, [The analysis of permutations](https://doi.org/10.2307/2346567), Applied Statistics 24 (1975), 193-202.
+3. Y. Huang (GitHub user alvinhhh), [Dependence between the gaps in an exponential
+   race](https://github.com/alvinhhh/solved-conjectures/tree/609ed9a728d2caba4f83e21a77d3904af8f13852/results/exponential-spacings),
+   December 31, 2026.
+4. Y. Huang (GitHub user alvinhhh), [Where is a competitor most likely to
+   finish?](https://github.com/alvinhhh/solved-conjectures/tree/c7668db9585154d6fc35e727bf3cce7a60f581f7/results/exponential-ranks),
+   December 31, 2026.
+5. T. Hu, F. Wang and Z. Zhu, [Stochastic comparisons and dependence of spacings from two samples of exponential random
+   variables](https://doi.org/10.1080/03610920600672237), Communications in Statistics - Theory and Methods 35 (2006), 979-988.
 
 ## License and citation
 

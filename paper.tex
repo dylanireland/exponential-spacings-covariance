@@ -1,4 +1,4 @@
-% Ranks in the Plackett-Luce model and the covariances of exponential spacings: partial results on a conjecture of Khaledi and Kochar. Dylan Ireland, December 2026.
+% Ranks in the Plackett-Luce model and the covariances of exponential spacings: partial results on a conjecture of Khaledi and Kochar. Dylan Ireland, December 2026, revised January 2027.
 % One file, the references are at the end. Compile with pdflatex, two runs.
 \documentclass[11pt,reqno]{amsart}
 \usepackage{amsmath,amssymb,amsthm}
@@ -24,7 +24,7 @@
 
 \title[Ranks and exponential spacings]{Ranks in the Plackett-Luce model and the covariances of exponential spacings: partial results on a conjecture of Khaledi and Kochar}
 \author{Dylan Ireland}
-\date{December 2026}
+\date{December 2026, revised January 2027}
 \subjclass[2020]{60E15, 62G30, 62F07}
 \keywords{exponential distribution, spacings, order statistics, Plackett-Luce model, unimodality, positive dependence}
 
@@ -32,10 +32,11 @@
 
 \begin{abstract}
 Machines with independent exponential lifetimes and arbitrary failure rates are started together. Khaledi and Kochar conjectured in 2000 that the gaps between consecutive breakdowns are
-nonnegatively correlated, and proved this for three machines. We prove it for four machines. For every number $n$ of machines we prove it for the pairs of gaps $(2,j)$, $(3,n)$ and $(n-1,n)$. For $n\ge5$ the
-conjecture stays open; for $n=5$ only the pair $(3,4)$ is missing. The proofs rest on the order of the breakdowns, which follows the Plackett-Luce model. The main theorem says that a machine that is at least as likely to
+nonnegatively correlated, and proved this for three machines. We prove it for four machines. For every number $n$ of machines we prove it for the pairs of gaps $(2,j)$, $(3,n)$ and $(n-1,n)$; for $n=5$ only the
+pair $(3,4)$ is missing. The proofs rest on the order of the breakdowns, which follows the Plackett-Luce model. The main theorem says that a machine that is at least as likely to
 break down last as last but one has rank probabilities that never fall: every position in the order is at least as likely for it as the position before. We also show that the whole conjecture
-would follow if the rank of every machine had a unimodal distribution. This is true for at most four machines and open for five or more.
+would follow if the rank of every machine had a unimodal distribution, and we prove this for at most four machines. After the first version of this note Y. Huang proved the conjecture for every $n$ by another method, and also gave
+a proof that the ranks are unimodal for every $n$.
 \end{abstract}
 
 \maketitle
@@ -55,8 +56,9 @@ should be long, too.
 For all $n$, all rates and all $i\ne j$ the covariance of $D_i$ and $D_j$ is nonnegative.
 \end{conjecture}
 
-Khaledi and Kochar proved this for $n=3$, and they proved stronger properties if all rates except one are equal. Much is known on
-how the distributions of the single spacings compare, see \cite{KKo,WLH,CH,Schubr}, but we did not find a result on the conjecture for $n\ge4$ and arbitrary rates. For example, let the rates be $1,2,2$. If the good machine breaks
+Khaledi and Kochar proved this for $n=3$, and they proved stronger properties if all rates except one are equal. Hu, Wang and Zhu \cite{HWZ} proved for rates with two different values that the joint density of the spacings is multivariate totally
+positive of order two, and this implies the conjecture for such rates and every $n$. Much is known on
+how the distributions of the single spacings compare, see \cite{KKo,WLH,CH,Schubr}, but when we wrote the first version of this note we did not find a result on the conjecture for $n\ge4$ and arbitrary rates. For example, let the rates be $1,2,2$. If the good machine breaks
 down first (probability $1/5$), then the next two gaps have the means $1/4$ and $1/2$. Otherwise they have the means $1/3$ and $5/6$. So $\Cov(D_2,D_3)=\frac15\cdot\frac45\cdot\frac1{12}\cdot\frac13=\frac1{225}$.
 
 The gaps depend on each other only through the order of the breakdowns. Machine $i$ breaks down first with probability $\lambda_i/(\lambda_1+\dots+\lambda_n)$, and because the machines do not age, the same rule holds for the
@@ -98,11 +100,16 @@ For all rates the following holds.
 \end{enumerate}
 \end{theorem}
 
-Always $\Cov(D_1,D_j)=0$. So for $n=5$ only the pair $D_3,D_4$ is missing. For $n\ge5$ the conjecture stays open. By Theorem~\ref{thm:reduction} a positive answer to the following question would settle it.
+Always $\Cov(D_1,D_j)=0$. So for $n=5$ only the pair $D_3,D_4$ is missing. By Theorem~\ref{thm:reduction} a positive answer to the following question settles the conjecture for all $n$. We asked it in the first version of this note.
 
 \begin{question}
 Does the rank of every machine have a unimodal distribution in the Plackett-Luce model with five or more machines?
 \end{question}
+
+\emph{Later work.} On 31 December 2026, a few days after the first version of this note, Y. Huang published two results that go further. The first one \cite{HuaS} is a proof of the conjecture for all $n$ and all rates. Huang builds the order of the breakdowns by inserting the
+machines one after another, with rising rates, and shows that all spacings are nondecreasing functions of the same independent random variables. So the spacings are associated, and this contains Theorem~\ref{thm:cov}. Moreover Huang shows
+that $\Cov(D_i,D_j)>0$ for $2\le i<j\le n$ if the rates are not all equal. In the second one \cite{HuaR} Huang gives a proof that the answer to the question is yes, and that two ranks can only be tied for the largest probability if they are neighbors, unless all
+rates are equal. This contains Theorems~\ref{thm:last} and~\ref{thm:first} and Corollary~\ref{cor:four}. The proofs in this note are different and do not use these results.
 
 \section{Notation}\label{sec:notation}
 
@@ -272,15 +279,15 @@ $\delta_r(l)\le0$ for all $r$ by Theorem~\ref{thm:last}. The set $O$ has $N-2$ e
 Lemma~\ref{lem:order} is Theorem~\ref{thm:first} for the clock and the $n-2\ge2$ machines in $O$. For $i=n-1$ we have $r=N-2$, and the assumption says that $C_{N-3}<C_{N-4}$ implies $C_{N-2}\le C_{N-3}$ for the $N-2$ machines in $O$. This follows from Theorem~\ref{thm:last}.
 \end{proof}
 
-\section{What is open}\label{sec:open}
+\section{Remarks}\label{sec:open}
 
-The conjecture is open for $n\ge5$. By Theorem~\ref{thm:cov} the only missing pair for $n=5$ is $D_3,D_4$. For this pair it would be enough to exclude that one of five machines has $\pi_3<\pi_2$ and $\pi_4>\pi_3$. By Theorem~\ref{thm:last} such a machine would have $\pi_5<\pi_4$, so its rank would have two peaks.
-We searched for two peaks by hill climbing with up to seven machines and found none. We do not know whether the conjecture for the covariances implies that the ranks are unimodal.
+The theorems of this note leave one pair open for $n=5$, the pair $D_3,D_4$, and more pairs for $n\ge6$. All of them are settled by Huang \cite{HuaS}. To get the pair $D_3,D_4$ with the method of this note it is enough to exclude that one of five machines has $\pi_3<\pi_2$ and $\pi_4>\pi_3$. By Theorem~\ref{thm:last} such a machine would have $\pi_5<\pi_4$, so its rank would have two peaks.
+We searched for two peaks by hill climbing with up to seven machines and found none, in agreement with \cite{HuaR}.
 
 The usual tool, log-concavity, is not available: the ranks $\frac15,\frac4{15},\frac8{15}$ from the introduction are not log-concave. There is also no room for error, because all rank probabilities are equal if all rates are equal.
 
 If the rates $\lambda_1,\dots,\lambda_n$ have only two different values, then the reduction works for every $n$. The exchange argument in the proof of Theorem~\ref{thm:cov} shows that the rank probabilities of a machine do not fall if no other machine has a smaller rate, and do not rise if no other machine has
-a larger rate. The clock in Lemma~\ref{lem:order} has the rate $\lambda_a+\lambda_b$ and belongs to the second case. For such rates more is known, see \cite{KK,CH}.
+a larger rate. The clock in Lemma~\ref{lem:order} has the rate $\lambda_a+\lambda_b$ and belongs to the second case. For such rates the stronger result of Hu, Wang and Zhu \cite{HWZ} was known before, see also \cite{KK,CH}.
 
 \section{Programs}
 
@@ -296,6 +303,18 @@ The proofs, the programs and the text were made with generative AI tools under t
 \bibitem{CH}
 H. Chen and T. Hu, Multivariate likelihood ratio orderings between spacings of heterogeneous exponential random variables, \emph{Metrika} \textbf{68} (2008), 17-29.
 \href{https://doi.org/10.1007/s00184-007-0140-9}{doi:10.1007/s00184-007-0140-9}.
+
+\bibitem{HWZ}
+T. Hu, F. Wang, and Z. Zhu, Stochastic comparisons and dependence of spacings from two samples of exponential random variables, \emph{Comm. Statist. Theory Methods} \textbf{35} (2006), 979-988.
+\href{https://doi.org/10.1080/03610920600672237}{doi:10.1080/03610920600672237}.
+
+\bibitem{HuaS}
+Y. Huang (GitHub user alvinhhh), Dependence between the gaps in an exponential race, 31 December 2026.
+\href{https://github.com/alvinhhh/solved-conjectures/tree/609ed9a728d2caba4f83e21a77d3904af8f13852/results/exponential-spacings}{github.com/alvinhhh/solved-conjectures}, folder \file{results/exponential-spacings}.
+
+\bibitem{HuaR}
+Y. Huang (GitHub user alvinhhh), Where is a competitor most likely to finish?, 31 December 2026.
+\href{https://github.com/alvinhhh/solved-conjectures/tree/c7668db9585154d6fc35e727bf3cce7a60f581f7/results/exponential-ranks}{github.com/alvinhhh/solved-conjectures}, folder \file{results/exponential-ranks}.
 
 \bibitem{KK}
 B.-E. Khaledi and S. Kochar, Dependence among spacings, \emph{Probab. Engrg. Inform. Sci.} \textbf{14} (2000), 461-472.
